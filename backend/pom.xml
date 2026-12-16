@@ -43,6 +43,7 @@
 		<license-maven-plugin.version>2.7.1</license-maven-plugin.version>
 		<assertj-vavr.version>0.5.1</assertj-vavr.version>
 		<commons-lang3.version>3.22.0</commons-lang3.version>
+		<spotless.version>3.12.0</spotless.version>
 		<argLine/> <!-- Empty property added for some plugins to add it during runtime -->
 	</properties>
 
@@ -158,6 +159,27 @@
 						</execution>
 					</executions>
 				</plugin>
+
+				<plugin>
+					<groupId>com.diffplug.spotless</groupId>
+					<artifactId>spotless-maven-plugin</artifactId>
+					<version>${spotless.version}</version>
+					<configuration>
+						<java>
+							<eclipse>
+								<file>${maven.multiModuleProjectDirectory}/.mvn/ecommerce-platform_code_style.xml</file>
+							</eclipse>
+
+							<importOrder>
+								<file>${maven.multiModuleProjectDirectory}/.mvn/import-order.txt</file>
+							</importOrder>
+
+							<removeUnusedImports/>
+							<trimTrailingWhitespace/>
+							<endWithNewline/>
+						</java>
+					</configuration>
+				</plugin>
 			</plugins>
 		</pluginManagement>
 
@@ -175,6 +197,11 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-dependency-plugin</artifactId>
+			</plugin>
+
+			<plugin>
+				<groupId>com.diffplug.spotless</groupId>
+				<artifactId>spotless-maven-plugin</artifactId>
 			</plugin>
 		</plugins>
 	</build>
