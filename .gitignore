@@ -1,5 +1,8 @@
 # Developer tools and IDEs
 .idea/
+*.iml
+*.iws
+*.ipr
 .vscode/
 
 # OS files
