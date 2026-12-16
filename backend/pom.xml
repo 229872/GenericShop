@@ -25,6 +25,9 @@
 			<url>https://github.com/229872/GenericShop</url>
 		</developer>
 	</developers>
+	<modules>
+		<module>ecommerce-platform-core</module>
+	</modules>
 
 
 	<properties>
