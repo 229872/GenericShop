@@ -25,10 +25,10 @@
 			<url>https://github.com/229872/GenericShop</url>
 		</developer>
 	</developers>
+
 	<modules>
 		<module>ecommerce-platform-core</module>
 	</modules>
-
 
 	<properties>
 		<java.version>25</java.version>
@@ -42,6 +42,7 @@
 		<license-maven-plugin.version>2.7.1</license-maven-plugin.version>
 		<assertj-vavr.version>0.5.1</assertj-vavr.version>
 		<commons-lang3.version>3.22.0</commons-lang3.version>
+		<argLine/> <!-- Empty property added for some plugins to add it during runtime -->
 	</properties>
 
 	<dependencyManagement>
@@ -124,12 +125,28 @@
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-surefire-plugin</artifactId>
 					<version>${maven-surefire-plugin.version}</version>
+					<configuration>
+						<!--suppress UnresolvedMavenProperty -->
+						<argLine>@{argLine} -javaagent:${org.mockito:mockito-core:jar}</argLine>
+					</configuration>
 				</plugin>
 
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-failsafe-plugin</artifactId>
 					<version>${maven-failsafe-plugin.version}</version>
+				</plugin>
+
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-dependency-plugin</artifactId>
+					<executions>
+						<execution>
+							<goals>
+								<goal>properties</goal>
+							</goals>
+						</execution>
+					</executions>
 				</plugin>
 			</plugins>
 		</pluginManagement>
@@ -143,6 +160,11 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
+			</plugin>
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-dependency-plugin</artifactId>
 			</plugin>
 		</plugins>
 	</build>
