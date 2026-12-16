@@ -28,6 +28,7 @@
 
 	<modules>
 		<module>ecommerce-platform-core</module>
+		<module>ecommerce-platform-test-core</module>
 	</modules>
 
 	<properties>
@@ -47,6 +48,14 @@
 
 	<dependencyManagement>
 		<dependencies>
+			<!--  Internal modules  -->
+			<dependency>
+				<groupId>pl.bdygasinski</groupId>
+				<artifactId>ecommerce-platform-test-core</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+
+			<!--  BOM  -->
 			<dependency>
 				<groupId>io.jsonwebtoken</groupId>
 				<artifactId>jjwt-bom</artifactId>
@@ -55,6 +64,7 @@
 				<scope>import</scope>
 			</dependency>
 
+			<!--  Libs  -->
 			<dependency>
 				<groupId>com.google.errorprone</groupId>
 				<artifactId>error_prone_core</artifactId>
