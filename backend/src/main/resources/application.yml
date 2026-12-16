@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: Shop
+  profiles:
+    active: dev
+

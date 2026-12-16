@@ -1,0 +1,15 @@
+# Developer tools and IDEs
+.idea/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Envs
+*.env*
+!.env.example
+
+# Logs
+*.log
+logs/
