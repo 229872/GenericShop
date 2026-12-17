@@ -9,7 +9,7 @@ import org.junit.platform.commons.support.AnnotationSupport;
 
 class EcommercePlatformDisplayNameGenerator
       implements
-      DisplayNameGenerator
+            DisplayNameGenerator
 {
 
       private static final String UNIT_TESTS_SUFFIX = "Unit Tests";
@@ -26,10 +26,10 @@ class EcommercePlatformDisplayNameGenerator
             boolean isIntegration = AnnotationSupport.isAnnotated( testClass, IntegrationTests.class );
 
             if ( isUnit && isIntegration ) {
-                  String exceptionMsg = String
-                              .format( "Class '%s' cannot be annotated with both @%s and @%s.",
-                                       testClass.getName(), UnitTests.class.getSimpleName(),
-                                       IntegrationTests.class.getSimpleName() );
+                  String exceptionMsg = String.format( "Class '%s' cannot be annotated with both @%s and @%s.",
+                                                       testClass.getName(),
+                                                       UnitTests.class.getSimpleName(),
+                                                       IntegrationTests.class.getSimpleName() );
                   throw new IllegalStateException( exceptionMsg );
             }
 

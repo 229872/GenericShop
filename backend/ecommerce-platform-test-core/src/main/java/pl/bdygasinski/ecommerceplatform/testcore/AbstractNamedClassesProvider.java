@@ -10,7 +10,7 @@ import org.junit.jupiter.params.support.ParameterDeclarations;
 
 public abstract class AbstractNamedClassesProvider
       implements
-      ArgumentsProvider
+            ArgumentsProvider
 {
       private final String expected;
       private final List<Class<?>> classes;
