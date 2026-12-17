@@ -33,9 +33,8 @@ class EcommercePlatformDisplayNameGenerator
                   throw new IllegalStateException( exceptionMsg );
             }
 
-            String correctSuffix = isUnit
-                  ? UNIT_TESTS_SUFFIX
-                  : isIntegration ? INTEGRATION_TESTS_SUFFIX : "Unknown Tests";
+            String correctSuffix =
+                  isUnit ? UNIT_TESTS_SUFFIX : isIntegration ? INTEGRATION_TESTS_SUFFIX : "Unknown Tests";
             return String.format( "%s %s", baseName, correctSuffix );
       }
 

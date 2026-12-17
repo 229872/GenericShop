@@ -44,10 +44,10 @@ class EcommercePlatformDisplayNameGeneratorTest {
       @Test
       void should_throw_exception_when_both_unit_and_integration_annotations_are_present() {
             assertThatThrownBy( () -> generator.generateDisplayNameForClass( BothAnnotationsSampleTest.class ) )
-                  .isInstanceOf( IllegalStateException.class ).hasMessageContaining(
-                                                                                     BothAnnotationsSampleTest.class
-                                                                                           .getName() )
-                  .hasMessageContaining( "@UnitTests" ).hasMessageContaining( "@IntegrationTests" );
+                  .isInstanceOf( IllegalStateException.class )
+                  .hasMessageContaining( BothAnnotationsSampleTest.class.getName() )
+                  .hasMessageContaining( "@UnitTests" )
+                  .hasMessageContaining( "@IntegrationTests" );
       }
 
       @Test
@@ -60,9 +60,9 @@ class EcommercePlatformDisplayNameGeneratorTest {
       @ParameterizedTest( name = "[{index}] {0} -> {1}" )
       @ArgumentsSource( NestedClassFixturesProvider.class )
       void should_generate_display_name_for_nested_class( Class<?> nestedClass, String expectedDisplayName ) {
-            String displayName = generator.generateDisplayNameForNestedClass(
-                                                                              List.of( EcommercePlatformDisplayNameGeneratorTest.class ),
-                                                                              nestedClass );
+            String displayName = generator
+                  .generateDisplayNameForNestedClass( List.of( EcommercePlatformDisplayNameGeneratorTest.class ),
+                                                      nestedClass );
 
             assertThat( displayName ).isEqualTo( expectedDisplayName );
       }
@@ -73,10 +73,8 @@ class EcommercePlatformDisplayNameGeneratorTest {
       {
             Method method = SampleMethodsFixture.class.getDeclaredMethod( "should_run_mockito_as_java_agent" );
 
-            String displayName = generator.generateDisplayNameForMethod(
-                                                                         List.of(),
-                                                                         SampleMethodsFixture.class,
-                                                                         method );
+            String displayName =
+                  generator.generateDisplayNameForMethod( List.of(), SampleMethodsFixture.class, method );
 
             assertThat( displayName ).isEqualTo( "Should run mockito as java agent" );
       }
@@ -85,13 +83,10 @@ class EcommercePlatformDisplayNameGeneratorTest {
       void should_normalize_multiple_spaces_and_underscores_in_method_name()
             throws NoSuchMethodException
       {
-
-
             Method method = SampleMethodsFixture.class.getDeclaredMethod( "should___handle___multiple_underscores" );
 
-            String displayName = generator.generateDisplayNameForMethod( List.of(),
-                                                                         SampleMethodsFixture.class,
-                                                                         method );
+            String displayName =
+                  generator.generateDisplayNameForMethod( List.of(), SampleMethodsFixture.class, method );
 
             assertThat( displayName ).isEqualTo( "Should handle multiple underscores" );
       }
