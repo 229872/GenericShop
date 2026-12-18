@@ -2,6 +2,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
+
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
@@ -15,9 +16,7 @@
 	<packaging>pom</packaging>
 	<name>ecommerce-platform-backend</name>
 
-	<description>
-		An online store with dynamic product data model with a product recommendation mechanism based on its features.
-	</description>
+	<description>An e-commerce platform with a dynamic product data model and a feature-based product recommendation mechanism.</description>
 
 	<developers>
 		<developer>
@@ -26,23 +25,46 @@
 		</developer>
 	</developers>
 
+	<scm>
+		<url>https://github.com/229872/GenericShop</url>
+		<connection>scm:git:https://github.com/229872/GenericShop.git</connection>
+		<developerConnection>scm:git:ssh://git@github.com:229872/GenericShop.git</developerConnection>
+		<tag>HEAD</tag>
+	</scm>
+
+	<issueManagement>
+		<system>Github Issues</system>
+		<url>https://github.com/229872/GenericShop/issues</url>
+	</issueManagement>
+
+	<distributionManagement>
+		<site>
+			<id>local-staging</id>
+			<url>file://local-url-for-staging-resoulution</url>
+		</site>
+	</distributionManagement>
+
 	<modules>
 		<module>ecommerce-platform-core</module>
 		<module>ecommerce-platform-test-core</module>
 	</modules>
 
 	<properties>
+		<!--  Libs and SDK  -->
 		<java.version>25</java.version>
-		<io.jsonwebtoken.version>0.13.0</io.jsonwebtoken.version>
+		<spring-boot.version>4.1.1</spring-boot.version>
 		<vavr.version>1.0.1</vavr.version>
-		<error_prone_core.version>2.50.0</error_prone_core.version>
-		<nullaway.version>0.14.1</nullaway.version>
-		<maven-compiler-plugin.version>3.15.0</maven-compiler-plugin.version>
-		<maven-surefire-plugin.version>3.5.6</maven-surefire-plugin.version>
-		<maven-failsafe-plugin.version>3.0.0-M9</maven-failsafe-plugin.version>
-		<license-maven-plugin.version>2.7.1</license-maven-plugin.version>
 		<assertj-vavr.version>0.5.1</assertj-vavr.version>
 		<commons-lang3.version>3.22.0</commons-lang3.version>
+		<io.jsonwebtoken.version>0.13.0</io.jsonwebtoken.version>
+
+		<!--  Plugins  -->
+		<maven-compiler-plugin.version>3.15.0</maven-compiler-plugin.version>
+		<maven-surefire-plugin.version>3.5.6</maven-surefire-plugin.version>
+		<maven-failsafe-plugin.version>3.5.6</maven-failsafe-plugin.version>
+		<maven-license-plugin.version>2.7.1</maven-license-plugin.version>
+		<error_prone_core.version>2.50.0</error_prone_core.version>
+		<nullaway.version>0.14.1</nullaway.version>
 		<spotless.version>3.12.0</spotless.version>
 		<jacoco.version>0.8.16</jacoco.version>
 		<argLine/> <!-- Empty property added for some plugins to add it during runtime -->
@@ -109,6 +131,7 @@
 					<artifactId>maven-compiler-plugin</artifactId>
 					<version>${maven-compiler-plugin.version}</version>
 					<configuration>
+						<parameters>true</parameters>
 						<annotationProcessorPaths>
 							<path>
 								<groupId>org.projectlombok</groupId>
